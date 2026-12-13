@@ -284,52 +284,52 @@ var PLACEHOLDER_IMG = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy5
 var MONTH_SETS = {
   '05': {
     images: [
-      'images/05_0.jpg',
-      'images/05_1.jpg',
-      'images/05_2.jpg',
-      'images/05_3.jpg',
-      'images/05_4.jpg',
-      'images/05_5.jpg'
+      'images/05_0.jpeg',
+      'images/05_1.jpeg',
+      'images/05_2.jpeg',
+      'images/05_3.jpeg',
+      'images/05_4.jpeg',
+      'images/05_5.jpeg'
     ]
   },
   '09': {
     images: [
-      'images/09_0.jpg',
-      'images/09_1.jpg',
-      'images/09_2.jpg',
-      'images/09_3.jpg',
-      'images/09_4.jpg',
-      'images/09_5.jpg'
+      'images/09_0.jpeg',
+      'images/09_1.jpeg',
+      'images/09_2.jpeg',
+      'images/09_3.jpeg',
+      'images/09_4.jpeg',
+      'images/09_5.jpeg'
     ]
   },
   '10': {
     images: [
-      'images/10_0.jpg',
-      'images/10_1.jpg',
-      'images/10_2.jpg',
-      'images/10_3.jpg',
-      'images/10_4.jpg',
-      'images/10_5.jpg'
+      'images/10_0.jpeg',
+      'images/10_1.jpeg',
+      'images/10_2.jpeg',
+      'images/10_3.jpeg',
+      'images/10_4.jpeg',
+      'images/10_5.jpeg'
     ]
   },
   '11': {
     images: [
-      'images/11_0.jpg',
-      'images/11_1.jpg',
-      'images/11_2.jpg',
-      'images/11_3.jpg',
-      'images/11_4.jpg',
-      'images/11_5.jpg'
+      'images/11_0.jpeg',
+      'images/11_1.jpeg',
+      'images/11_2.jpeg',
+      'images/11_3.jpeg',
+      'images/11_4.jpeg',
+      'images/11_5.jpeg'
     ]
   },
   '12': {
     images: [
-      'images/12_0.JPG',
-      'images/12_1.JPG',
-      'images/12_2.jpg',
-      'images/12_3.jpg',
-      'images/12_4.jpg',
-      'images/12_5.jpg'
+      'images/12_0.jpeg',
+      'images/12_1.jpeg',
+      'images/12_2.jpeg',
+      'images/12_3.jpeg',
+      'images/12_4.jpeg',
+      'images/12_5.jpeg'
     ]
   }
 };
@@ -706,33 +706,47 @@ function renderYearGoal() {
   var sollMonat = monthDailyRate * now2.getDate();
   var monthDiff = monthTotal - sollMonat;
 
+  var isCurrentMonth = (currentMonth === getMonthKey(new Date()));
+  var chipWrap = document.getElementById('chipDiffWrap');
+  var cardEl = document.getElementById('monthCardText');
+
   document.getElementById('chipZiel').textContent = '50h';
   document.getElementById('chipBisher').textContent = monthTotal.toFixed(1) + 'h';
-  document.getElementById('chipDiff').textContent = (monthDiff >= 0 ? '+' : '') + monthDiff.toFixed(1) + 'h';
-
-  var chipWrap = document.getElementById('chipDiffWrap');
-  chipWrap.className = 'chip ' + (monthDiff >= 0 ? 'chip-green' : 'chip-red');
-
-  var sollText = sollMonat.toFixed(1);
-  var cardEl = document.getElementById('monthCardText');
   cardEl.innerHTML = '';
-  var t1 = document.createTextNode('Heute solltest du ');
-  var s1 = document.createElement('strong');
-  s1.textContent = sollText + 'h';
-  var t2 = document.createTextNode(' haben. Verbleibend ');
-  var s2 = document.createElement('strong');
-  s2.textContent = monthLeft.toFixed(1) + 'h';
-  var t3 = document.createTextNode(', ' + daysLeft + ' Tage. Pro Tag noch ');
-  var s3 = document.createElement('strong');
-  s3.textContent = perDay + 'h';
-  var t4 = document.createTextNode('.');
-  cardEl.appendChild(t1);
-  cardEl.appendChild(s1);
-  cardEl.appendChild(t2);
-  cardEl.appendChild(s2);
-  cardEl.appendChild(t3);
-  cardEl.appendChild(s3);
-  cardEl.appendChild(t4);
+
+  if (isCurrentMonth) {
+    chipWrap.style.display = '';
+    document.getElementById('chipDiff').textContent = (monthDiff >= 0 ? '+' : '') + monthDiff.toFixed(1) + 'h';
+    chipWrap.className = 'chip ' + (monthDiff >= 0 ? 'chip-green' : 'chip-red');
+
+    var sollText = sollMonat.toFixed(1);
+    var t1 = document.createTextNode('Heute solltest du ');
+    var s1 = document.createElement('strong');
+    s1.textContent = sollText + 'h';
+    var t2 = document.createTextNode(' haben. Verbleibend ');
+    var s2 = document.createElement('strong');
+    s2.textContent = monthLeft.toFixed(1) + 'h';
+    var t3 = document.createTextNode(', ' + daysLeft + ' Tage. Pro Tag noch ');
+    var s3 = document.createElement('strong');
+    s3.textContent = perDay + 'h';
+    var t4 = document.createTextNode('.');
+    cardEl.appendChild(t1);
+    cardEl.appendChild(s1);
+    cardEl.appendChild(t2);
+    cardEl.appendChild(s2);
+    cardEl.appendChild(t3);
+    cardEl.appendChild(s3);
+    cardEl.appendChild(t4);
+  } else {
+    chipWrap.style.display = 'none';
+    var u1 = document.createTextNode('Eingetragen: ');
+    var us = document.createElement('strong');
+    us.textContent = monthTotal.toFixed(1) + 'h';
+    var u2 = document.createTextNode(' von 50h.');
+    cardEl.appendChild(u1);
+    cardEl.appendChild(us);
+    cardEl.appendChild(u2);
+  }
 
   var entries = getEntries();
   var dienstTotal = 0;
